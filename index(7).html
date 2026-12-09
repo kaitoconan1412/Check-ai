@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearWrite — Academic Writing Assistant</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--ink:#172033;--muted:#68738a;--line:#e4e8f0;--blue:#3858d6;--blue2:#edf1ff;--green:#16865b;--red:#c44b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#111a32;color:white;padding:22px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}.brand span{color:#9db0ff}.tag{color:#c9d2ed;font-size:12px}
+main{max-width:1120px;margin:26px auto;padding:0 16px}.intro h1{font-size:clamp(25px,4vw,36px);margin:0 0 5px}.intro p{color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;padding:10px 15px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #15244a0a}
+h2{font-size:20px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 16px;font-size:13px}
+label{display:block;font-weight:700;margin:12px 0 6px}textarea,input,select{width:100%;border:1px solid #d9dfeb;border-radius:12px;padding:13px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:210px;resize:vertical}textarea:focus,input:focus,select:focus{outline:2px solid #aab8ff;border-color:var(--blue)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:11px;padding:11px 16px;font-weight:750;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:var(--blue2);color:var(--blue)}.btn.ghost{background:#f0f2f7;color:#3c465b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.hidden{display:none!important}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.pill{background:#f1f4fa;border-radius:99px;padding:6px 11px;font-size:12px;color:#47536c}
+.notice{padding:12px 14px;background:#fff8e7;border:1px solid #f1dfac;border-radius:12px;color:#6d571e;font-size:13px;margin-top:14px}
+.result{white-space:pre-wrap;background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:130px}
+.match{background:#fff0b8;padding:1px 3px;border-radius:3px}.small{font-size:12px;color:var(--muted)}.score{font-size:34px;font-weight:850;color:var(--blue)}
+footer{max-width:1120px;margin:20px auto 40px;padding:0 16px;color:var(--muted);font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.panel{padding:15px}textarea{min-height:180px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">Clear<span>Write</span></div><div class="tag">Academic writing & originality workspace</div></div><div class="tag">Free • Browser-based • No account</div></header>
+<main>
+<section class="intro"><h1>Write clearly. Cite responsibly.</h1><p>Improve your draft, review text overlap and prepare a cleaner academic submission.</p></section>
+<div class="tabs">
+<button class="tab active" data-tab="human">✦ Writing improver</button>
+<button class="tab" data-tab="similarity">⌕ Similarity review</button>
+<button class="tab" data-tab="grammar">Aa Word & grammar tools</button>
+</div>
+
+<section id="human" class="panel">
+<h2>Writing improver</h2><p class="sub">Refine readability and academic tone while keeping your meaning. Review every change yourself.</p>
+<label for="sourceText">Paste your draft</label>
+<textarea id="sourceText" placeholder="Paste a paragraph or essay here..."></textarea>
+<div class="grid">
+<div><label for="tone">Writing style</label><select id="tone"><option value="academic">Clear academic</option><option value="simple">Simple and natural</option><option value="formal">Formal</option></select></div>
+<div><label for="language">Language</label><select id="language"><option value="en">English</option><option value="ms">Bahasa Melayu</option></select></div>
+</div>
+<div class="actions"><button class="btn" id="improve">Improve writing</button><button class="btn secondary" id="copyImprove">Copy result</button><button class="btn ghost" id="clearHuman">Clear</button></div>
+<label>Suggested revision</label><div id="improved" class="result">Your revised text will appear here.</div>
+<div class="notice">This tool uses local wording and readability suggestions. It does not conceal AI use, guarantee a human-written classification, or replace your own editing and citations.</div>
+</section>
+
+<section id="similarity" class="panel hidden">
+<h2>Similarity review</h2><p class="sub">Compare your draft with source passages you provide, then search the public web for possible source material.</p>
+<label for="draft">Your text</label><textarea id="draft" placeholder="Paste the text you want to review..."></textarea>
+<label for="sources">Reference passages (paste text from sources; separate sources with a line containing ---)</label>
+<textarea id="sources" placeholder="Paste source passage 1&#10;---&#10;Paste source passage 2"></textarea>
+<div class="actions"><button class="btn" id="compare">Compare passages</button><button class="btn secondary" id="webSearch">Search the web for phrases</button><button class="btn ghost" id="clearCheck">Clear</button></div>
+<div id="similarityResult" class="result" style="margin-top:14px">Your comparison report will appear here.</div>
+<div class="notice">This is a local text-overlap aid, not Turnitin. It only compares the text you paste here. Web search opens a search engine; it does not scan subscription journals, private student papers or Turnitin's database. Similarity is not proof of plagiarism.</div>
+</section>
+
+<section id="grammar" class="panel hidden">
+<h2>Word & text tools</h2><p class="sub">Quick checks for your draft.</p>
+<label for="statsText">Paste text</label><textarea id="statsText" placeholder="Paste text to count words, characters and sentences..."></textarea>
+<div class="stat"><span class="pill" id="words">0 words</span><span class="pill" id="chars">0 characters</span><span class="pill" id="sentences">0 sentences</span><span class="pill" id="reading">0 min reading</span></div>
+<div class="actions"><button class="btn secondary" id="copyStats">Copy text</button><button class="btn ghost" id="clearStats">Clear</button></div>
+</section>
+</main>
+<footer>Privacy note: this static version processes pasted text in your browser and does not upload it to a server. Avoid pasting confidential or personally identifying information. GitHub Pages sites are publicly accessible.</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ ['human','similarity','grammar'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));
+}));
+const clean=s=>s.replace(/\s+/g,' ').trim();
+function revise(text,tone,lang){
+ let t=text.trim(); if(!t)return '';
+ // Conservative readability edits only; no claims of detector evasion.
+ if(lang==='en'){
+  const swaps=tone==='simple'?[
+   [/\bin order to\b/gi,'to'],[/\bdue to the fact that\b/gi,'because'],[/\bat this point in time\b/gi,'now'],[/\ba large number of\b/gi,'many'],[/\butilize\b/gi,'use']
+  ]:[
+   [/\bin order to\b/gi,'to'],[/\bdue to the fact that\b/gi,'because'],[/\bat this point in time\b/gi,'currently'],[/\butilize\b/gi,'use'],[/\bvery important\b/gi,'significant']
+  ];
+  swaps.forEach(([a,b])=>t=t.replace(a,b));
+  t=t.replace(/\bi think that\b/gi,'This suggests that').replace(/\bkids\b/gi,'children');
+  if(tone==='formal')t=t.replace(/\bcan't\b/gi,'cannot').replace(/\bdon't\b/gi,'do not').replace(/\bit's\b/gi,'it is');
+ } else {
+  const swaps=[[/\bdi mana\b/gi,'yang'],[/\bpada masa kini\b/gi,'kini'],[/\bianya\b/gi,'perkara ini'],[/\bjusteru itu\b/gi,'oleh itu']];
+  swaps.forEach(([a,b])=>t=t.replace(a,b));
+  if(tone==='academic')t=t.replace(/\bsaya rasa\b/gi,'Hal ini menunjukkan bahawa');
+ }
+ t=t.replace(/([.!?])\s*([a-z])/g,(m,p,c)=>p+' '+c.toUpperCase());
+ return t;
+}
+$('improve').onclick=()=>{const t=revise($('sourceText').value,$('tone').value,$('language').value);$('improved').textContent=t||'Please paste some text first.'};
+$('copyImprove').onclick=()=>copy($('improved').textContent);
+$('clearHuman').onclick=()=>{$('sourceText').value='';$('improved').textContent='Your revised text will appear here.'};
+function copy(t){if(!t||t.includes('will appear'))return;navigator.clipboard?.writeText(t).then(()=>alert('Copied.')).catch(()=>alert('Copy is unavailable in this browser. Select the text and copy it manually.'))}
+$('copyImprove').onclick=()=>copy($('improved').textContent);
+function tokens(s){return (s.toLowerCase().match(/[a-z0-9\u00c0-\u024f\u0600-\u06ff]+/g)||[])}
+function shingles(s,n=5){const a=tokens(s),out=new Set();for(let i=0;i<=a.length-n;i++)out.add(a.slice(i,i+n).join(' '));return out}
+$('compare').onclick=()=>{
+ const draft=$('draft').value.trim(),src=$('sources').value.split(/\n\s*---+\s*\n/).map(x=>x.trim()).filter(Boolean);
+ if(!draft){$('similarityResult').textContent='Please paste your draft first.';return}
+ if(!src.length){$('similarityResult').textContent='Paste at least one reference passage to compare.';return}
+ const ds=shingles(draft), matches=[];
+ src.forEach((s,i)=>{const ss=shingles(s),hit=[...ds].filter(x=>ss.has(x));const pct=ds.size?Math.round(hit.length/ds.size*100):0;matches.push({i,pct,hit:hit.slice(0,8)})});
+ matches.sort((a,b)=>b.pct-a.pct);
+ const overall=Math.round(matches.reduce((m,x)=>m+x.pct,0)/matches.length);
+ $('similarityResult').innerHTML='<div class="score">'+overall+'%</div><b>Average phrase overlap across supplied passages</b><p class="small">This is a rough local comparison, not a recognized similarity score.</p>'+matches.map(x=>'<hr><b>Source '+(x.i+1)+': '+x.pct+'% phrase overlap</b><p>'+ (x.hit.length?x.hit.map(h=>'<span class="match">'+escapeHtml(h)+'</span>').join(' · '):'No matching 5-word phrases found.')+'</p>').join('');
+};
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('webSearch').onclick=()=>{
+ const t=$('draft').value.trim();if(!t){alert('Paste your draft first.');return}
+ const phrases=t.match(/[^.!?]+[.!?]?/g)||[t];const q=phrases.map(x=>clean(x)).filter(x=>x.split(' ').length>=6).slice(0,3);
+ if(!q.length){alert('Add a longer sentence to search.');return}
+ q.forEach(p=>window.open('https://www.google.com/search?q='+encodeURIComponent('"'+p+'"'),'_blank','noopener'));
+};
+$('clearCheck').onclick=()=>{$('draft').value='';$('sources').value='';$('similarityResult').textContent='Your comparison report will appear here.'};
+function updateStats(){const t=$('statsText').value;const w=t.trim()?t.trim().split(/\s+/).length:0;const s=(t.match(/[.!?؟]+/g)||[]).length;$('words').textContent=w+' words';$('chars').textContent=t.length+' characters';$('sentences').textContent=s+' sentences';$('reading').textContent=Math.ceil(w/200)+' min reading'}
+$('statsText').addEventListener('input',updateStats);$('copyStats').onclick=()=>copy($('statsText').value);$('clearStats').onclick=()=>{$('statsText').value='';updateStats()};
+</script>
+</body></html>
